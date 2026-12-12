@@ -1,5 +1,6 @@
 ﻿import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:sqflite/sqflite.dart';
 import 'package:share_plus/share_plus.dart';
 import '../db/app_db.dart';
 
