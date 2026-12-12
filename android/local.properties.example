@@ -1,0 +1,4 @@
+﻿# Local config. This file is not committed. Set flutter.sdk to your Flutter install path.
+# Example (Windows): flutter.sdk=C:\\src\\flutter
+# Example (Linux):   flutter.sdk=/home/user/flutter
+flutter.sdk=
