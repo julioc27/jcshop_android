@@ -27,7 +27,18 @@ jobs:
       - name: Ensure Flutter platform scaffolding
         run: |
           flutter create . --org com.jcshop.pos --project-name jcshop_pos --platforms=android
-          git checkout -- lib pubspec.yaml README.md .gitignore android/app/src/main/AndroidManifest.xml android/app/build.gradle android/app/src/main/kotlin android/app/src/main/res/values/styles.xml android/build.gradle android/settings.gradle android/gradle.properties
+          # Restaurar solo el código/config de la app (NO los gradle)
+          git checkout -- lib pubspec.yaml README.md .gitignore android/app/src/main/AndroidManifest.xml android/app/src/main/kotlin android/app/src/main/res/values/styles.xml
+          # Quitar duplicados gradle/kts si flutter generó ambos
+          if [ -f android/settings.gradle ] && [ -f android/settings.gradle.kts ]; then
+            rm -f android/settings.gradle android/build.gradle android/app/build.gradle android/gradle.properties
+          fi
+          if [ -f android/app/build.gradle ] && [ -f android/app/build.gradle.kts ]; then
+            rm -f android/app/build.gradle
+          fi
+          if [ -f android/build.gradle ] && [ -f android/build.gradle.kts ]; then
+            rm -f android/build.gradle
+          fi
 
       - name: Strip UTF-8 BOMs
         run: |
